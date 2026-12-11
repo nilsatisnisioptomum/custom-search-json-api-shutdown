@@ -1,0 +1,30 @@
+# CSE Bridge
+
+> CSE Bridge is a hosted, drop-in replacement for site search built on Google's Custom Search JSON API, which Google says existing customers must move off by 1 January 2027. It answers `/customsearch/v1` (and `/customsearch/v1/siterestrict`) requests in the same JSON shape, using an index of the customer's own websites. It is not Google search, does not do whole-web or image search, and is not affiliated with Google. A product of GPT Shop Ltd (England and Wales, company 15766335).
+
+## What changes for a developer
+
+- Replace `https://www.googleapis.com/customsearch/v1` with `https://cse.gptshopltd.com/customsearch/v1`, and use a CSE Bridge `key` (prefix `csb_`) and `cx`.
+- Build the index once from the dashboard (it reads your sitemap or follows links), and rebuild when content changes.
+- Google's Python client: `build("customsearch","v1",developerKey=KEY, client_options={"api_endpoint":"https://cse.gptshopltd.com"})`.
+- Google's Node client: `google.customsearch({version:'v1', auth:KEY, rootUrl:'https://cse.gptshopltd.com/'})`.
+
+## Supported
+
+- Parameters: `q`, `cx`, `key`, `start`, `num`, `siteSearch`.
+- Response fields: `items[].title`, `htmlTitle`, `link`, `displayLink`, `snippet`, `htmlSnippet`, `formattedUrl`, `queries.request/nextPage/previousPage`, `searchInformation.totalResults`, Google-style error objects.
+
+## Not supported (return HTTP 400)
+
+`searchType=image`, `exactTerms`, `excludeTerms`, `orTerms`, `fileType`, `dateRestrict`, `sort`. Quoted phrases and `-term` do not work. No typo tolerance.
+
+## Pricing
+
+- Free: 1 engine, up to 3 domains, 100 pages, about 100 queries a day.
+- Pro: US$29 one-off for 12 months, 5 engines, 10 domains each, 3,000 pages per engine, about 5,000 queries a day. No auto-renewal. Full refund within 14 days.
+
+## Links
+
+- [Home and sign-up](https://cse.gptshopltd.com/)
+- [Free scanner that finds Custom Search API calls in a codebase (MIT)](https://github.com/nilsatisnisioptomum/custom-search-json-api-shutdown)
+- [Google's shutdown notice](https://developers.google.com/custom-search/v1/overview)
